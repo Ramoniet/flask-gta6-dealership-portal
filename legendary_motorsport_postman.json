@@ -1,0 +1,576 @@
+{
+    "info": {
+        "name": "Legendary Motorsport - GTA VI (Flask)",
+        "description": "Colección de pruebas para la API REST (/api/v1) y rutas web de Legendary Motorsport en Flask.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:5000",
+            "type": "string"
+        },
+        {
+            "key": "admin_password",
+            "value": "vicecity2026",
+            "type": "string"
+        },
+        {
+            "key": "vehiculo_id",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "created_vehicle_id",
+            "value": "9",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. API REST - Vehículos (/api/v1)",
+            "item": [
+                {
+                    "name": "GET Listar todos los vehículos",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "const json = pm.response.json();",
+                                    "if (Array.isArray(json) && json.length > 0 && json[0].id) {",
+                                    "    pm.collectionVariables.set('vehiculo_id', json[0].id);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Filtrar y ordenar vehículos",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos?categoria=Deportivos&precio_max=3000000&orden=precio_asc",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ],
+                            "query": [
+                                {
+                                    "key": "categoria",
+                                    "value": "Deportivos",
+                                    "description": "Super, Deportivos, Clásicos, Muscle, Cupés, SUV, Todoterrenos"
+                                },
+                                {
+                                    "key": "precio_max",
+                                    "value": "3000000",
+                                    "description": "Límite superior inclusivo"
+                                },
+                                {
+                                    "key": "orden",
+                                    "value": "precio_asc",
+                                    "description": "recientes | precio_asc | precio_desc"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Detalle de vehículo por ID",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos/{{vehiculo_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos",
+                                "{{vehiculo_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST Crear vehículo (201 Created)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 201 Created', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "pm.test('Cabecera Location presente', function () {",
+                                    "    pm.response.to.have.header('Location');",
+                                    "});",
+                                    "const data = pm.response.json();",
+                                    "const id = data.id || (data.vehiculo && data.vehiculo.id);",
+                                    "if (id) {",
+                                    "    pm.collectionVariables.set('created_vehicle_id', id);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_password}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"marca\": \"Grotti\",\n  \"nombre\": \"Turismo Omaggio\",\n  \"descripcion\": \"Hiperdeportivo híbrido de motor central importado directamente a Vice City.\",\n  \"categoria\": \"Super\",\n  \"precio\": 2845000,\n  \"plazas\": 2,\n  \"etiqueta\": \"NUEVO EN LEONIDA\",\n  \"velocidad\": 95,\n  \"aceleracion\": 93,\n  \"frenada\": 89,\n  \"manejo\": 92\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE Eliminar vehículo creado (200 OK)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 200 OK', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_password}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos/{{created_vehicle_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos",
+                                "{{created_vehicle_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Documentación de la API",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/docs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "docs"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. API REST - Manejo de Errores (Demo)",
+            "item": [
+                {
+                    "name": "GET Filtro inválido (400 Bad Request)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 400 Bad Request', function () {",
+                                    "    pm.response.to.have.status(400);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos?orden=criterio_invalido",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ],
+                            "query": [
+                                {
+                                    "key": "orden",
+                                    "value": "criterio_invalido"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST Sin token Bearer (401 Unauthorized)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 401 Unauthorized', function () {",
+                                    "    pm.response.to.have.status(401);",
+                                    "});",
+                                    "pm.test('Cabecera WWW-Authenticate presente', function () {",
+                                    "    pm.response.to.have.header('WWW-Authenticate');",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"marca\": \"Pegassi\",\n  \"nombre\": \"Zentorno\",\n  \"descripcion\": \"Intento sin autenticación\",\n  \"categoria\": \"Super\",\n  \"precio\": 725000,\n  \"plazas\": 2,\n  \"velocidad\": 90,\n  \"aceleracion\": 88,\n  \"frenada\": 82,\n  \"manejo\": 85\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST Datos fuera de rango (400 Bad Request)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 400 Bad Request', function () {",
+                                    "    pm.response.to.have.status(400);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_password}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"marca\": \"Vapid\",\n  \"nombre\": \"Coche Inválido\",\n  \"descripcion\": \"Prueba de validación de dominio\",\n  \"categoria\": \"CategoriaInventada\",\n  \"precio\": -100,\n  \"plazas\": 12,\n  \"velocidad\": 150,\n  \"aceleracion\": 80,\n  \"frenada\": 80,\n  \"manejo\": 80\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Vehículo inexistente (404 Not Found)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Status 404 Not Found', function () {",
+                                    "    pm.response.to.have.status(404);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/vehiculos/99999",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "vehiculos",
+                                "99999"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Rutas Web y Estáticos (HTML)",
+            "item": [
+                {
+                    "name": "GET Portada y catálogo",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                ""
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Catálogo web filtrado",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/?categoria=Clásicos&orden=precio_desc",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                ""
+                            ],
+                            "query": [
+                                {
+                                    "key": "categoria",
+                                    "value": "Clásicos"
+                                },
+                                {
+                                    "key": "orden",
+                                    "value": "precio_desc"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Ficha de vehículo",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/vehiculo/{{vehiculo_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "vehiculo",
+                                "{{vehiculo_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Mi garaje",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/garaje",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "garaje"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Login de administración",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/admin/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "admin",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Foto local de vehículo",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/static/img/subidas/Pegassi_Toros_.png",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "static",
+                                "img",
+                                "subidas",
+                                "Pegassi_Toros_.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Error 404 en ruta web (HTML)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/pagina-inexistente",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "pagina-inexistente"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
