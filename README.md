@@ -1,6 +1,6 @@
 # Legendary Motorsport
 
-Reinterpretación de Legendary Motorsport para una presentación universitaria sobre Flask. Incluye ocho coches de GTA VI con capturas del juego, una cartera de demostración, un garaje por visitante, un panel de inventario y una API REST.
+Reinterpretación de la web Legendary Motorsport de GTA V realizada con Flask con el motivo del lanzamiento de GTA VI. Incluye ocho coches de GTA VI con capturas del juego, una cartera de demostración, un garaje por visitante, un panel de inventario y una API REST.
 
 ## Arranque
 
