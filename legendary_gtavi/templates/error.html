@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ codigo }} · {% endblock %}
+{% block content %}
+<section class="shell page">
+  <div class="empty error-page">
+    <p class="eyebrow">Error {{ codigo }}</p>
+    <h1 class="page-title">{{ 'Página no encontrada' if codigo == 404 else 'No se pudo completar la solicitud' }}</h1>
+    {% if codigo != 404 %}<p>{{ mensaje }}</p>{% endif %}
+    <a class="button button-primary" href="{{ url_for('shop.index') }}">{{ icono('volver') }} Volver al catálogo</a>
+  </div>
+</section>
+{% endblock %}

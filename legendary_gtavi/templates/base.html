@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131021">
+  <title>{% block title %}{% endblock %}Legendary Motorsport</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  {% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+  {% macro icono(nombre) %}
+    <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='img/iconos.svg') }}#{{ nombre }}"></use></svg>
+  {% endmacro %}
+  {% macro foto_vehiculo(imagen, nombre, prioritaria=false, diferida=false) %}
+    {% set ruta = imagen | imagen_catalogo %}
+    {% if ruta.startswith('https://') %}
+      <img class="vehicle-photo" src="{{ ruta }}" alt="{{ nombre }}" width="1280" height="720"
+           referrerpolicy="no-referrer" {% if prioritaria %}fetchpriority="high"{% elif diferida %}loading="lazy"{% endif %}
+           onerror="this.hidden = true; this.nextElementSibling.hidden = false">
+      <span class="image-unavailable" hidden>Captura no disponible</span>
+    {% else %}
+      <img src="{{ url_for('static', filename='img/' ~ ruta) }}" alt="{{ nombre }}"
+           {% if ruta != imagen %}class="vehicle-photo" width="1280" height="720"{% else %}width="640" height="300"{% endif %}
+           {% if diferida %}loading="lazy"{% endif %}>
+    {% endif %}
+  {% endmacro %}
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="browser">
+    <div class="shell browser-bar">
+      <a class="brand" href="{{ url_for('shop.index') }}">
+        <span class="brand-mark" aria-hidden="true">LM</span>
+        <span>Legendary<strong>Motorsport</strong></span>
+      </a>
+      {% if saldo is not none %}
+        <div class="wallet"><span>Saldo de la cartera</span><strong>{{ saldo | currency }}</strong></div>
+      {% endif %}
+    </div>
+    <nav class="shell navigation" aria-label="Navegación principal">
+      <a href="{{ url_for('shop.index') }}" {% if request.blueprint == 'shop' %}aria-current="page"{% endif %}>{{ icono('coche') }} Catálogo</a>
+      <a href="{{ url_for('garage.index') }}" {% if request.blueprint == 'garage' %}aria-current="page"{% endif %}>{{ icono('garaje') }} Mi garaje <span class="nav-count">{{ total_garaje }}</span></a>
+      <a class="nav-admin" href="{{ url_for('admin.index') }}" {% if request.blueprint == 'admin' %}aria-current="page"{% endif %}>{{ icono('escudo') }} Admin</a>
+    </nav>
+  </header>
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+      <div class="shell alerts" aria-live="polite">
+        {% for categoria, mensaje in mensajes %}
+          <div class="alert alert-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <main id="contenido">{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>Legendary Motorsport · Proyecto de flask</span>
+      <a class="link-icon" href="{{ url_for('api.docs') }}">Documentación de la API {{ icono('abrir') }}</a>
+    </div>
+  </footer>
+</body>
+</html>

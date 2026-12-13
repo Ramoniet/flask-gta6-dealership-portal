@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Administración · {% endblock %}
+{% block scripts %}
+  {% if not login %}<script src="{{ url_for('static', filename='js/imagen-admin.js') }}" defer></script>{% endif %}
+{% endblock %}
+{% block content %}
+<section class="shell page">
+  {% if login %}
+    <div class="panel login-panel">
+      <h1 class="page-title">Administración</h1>
+      <form class="admin-form" method="post" action="{{ url_for('admin.login') }}">
+        {{ token() }}
+        <label>Clave de administración<input type="password" name="clave" autocomplete="current-password" required></label>
+        <button type="submit" class="button button-primary">{{ icono('entrar') }} Iniciar sesión</button>
+      </form>
+    </div>
+  {% else %}
+    <div class="page-heading">
+      <h1 class="page-title">Administración</h1>
+      <form method="post" action="{{ url_for('admin.logout') }}">
+        {{ token() }}<button type="submit" class="button button-outline">{{ icono('salir') }} Cerrar sesión</button>
+      </form>
+    </div>
+    <div class="admin-grid">
+      <div class="panel admin-panel">
+        <div class="admin-panel-heading">
+          <span class="panel-icon">{{ icono('anadir') }}</span><h2>Añadir vehículo</h2>
+        </div>
+        <form class="admin-form" method="post" action="{{ url_for('admin.alta') }}" enctype="multipart/form-data">
+          {{ token() }}
+          <div class="form-pair">
+            <label>Marca<input name="marca" value="{{ datos.get('marca', '') }}" maxlength="60" required></label>
+            <label>Modelo<input name="nombre" value="{{ datos.get('nombre', '') }}" maxlength="80" required></label>
+          </div>
+          <div class="form-pair">
+            <label>Precio ($)<input type="number" name="precio" value="{{ datos.get('precio', '') }}" min="1" max="999999999" required></label>
+            <label>Plazas<input type="number" name="plazas" value="{{ datos.get('plazas', 2) }}" min="1" max="8" required></label>
+          </div>
+          <div class="form-pair">
+            <label>Categoría
+              <span class="select-field">
+                <select name="categoria" required>
+                  {% for categoria in categorias %}
+                    <option {% if datos.get('categoria') == categoria %}selected{% endif %}>{{ categoria }}</option>
+                  {% endfor %}
+                </select>
+              </span>
+            </label>
+            <label>Etiqueta promocional<input name="etiqueta" value="{{ datos.get('etiqueta', '') }}" maxlength="32"></label>
+          </div>
+          <div class="form-stats">
+            {% for campo, etiqueta in estadisticas.items() %}
+              <label>{{ etiqueta }}<input type="number" name="{{ campo }}" value="{{ datos.get(campo, 75) }}" min="0" max="100" required></label>
+            {% endfor %}
+          </div>
+          <label>Descripción<textarea name="descripcion" rows="3" maxlength="1200" required>{{ datos.get('descripcion', '') }}</textarea></label>
+          <fieldset class="image-field">
+            <legend id="titulo-imagen">Imagen del vehículo <span>Opcional</span></legend>
+            <div class="image-picker" data-image-picker>
+              <input id="imagen-vehiculo" class="image-picker-input" type="file" name="imagen"
+                     accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-labelledby="titulo-imagen" aria-describedby="estado-imagen">
+              <label class="image-picker-label" for="imagen-vehiculo" hidden>
+                <span class="image-picker-art">
+                  {{ icono('imagen') }}
+                  <img data-image-preview alt="" hidden>
+                </span>
+                <span class="image-picker-copy">
+                  <strong data-image-name>Selecciona una imagen</strong>
+                  <span data-image-info>JPG o PNG</span>
+                </span>
+                <span class="button button-outline image-picker-action">
+                  {{ icono('subir') }} <span data-image-action>Elegir archivo</span>
+                </span>
+              </label>
+              <button type="button" class="button button-danger image-picker-remove" data-image-remove hidden>
+                {{ icono('quitar') }} Quitar
+              </button>
+            </div>
+            <p class="image-picker-status" id="estado-imagen" role="status"></p>
+          </fieldset>
+          <button type="submit" class="button button-primary admin-submit">{{ icono('anadir') }} Añadir al catálogo</button>
+        </form>
+      </div>
+      <div class="panel admin-panel inventory">
+        <div class="admin-panel-heading">
+          <span class="panel-icon">{{ icono('inventario') }}</span><h2>Inventario</h2>
+          <span class="inventory-count">{{ coches | length }} {{ 'vehículo' if coches | length == 1 else 'vehículos' }}</span>
+        </div>
+        {% if coches %}
+          <ul class="inventory-list">
+            {% for coche in coches %}
+              <li>
+                <div><a href="{{ url_for('shop.detalle', id=coche.id) }}">{{ coche.modelo }}</a><small>{{ coche.precio | currency }}</small></div>
+                <form method="post" action="{{ url_for('admin.baja', id=coche.id) }}">
+                  {{ token() }}
+                  <button type="submit" class="button button-danger" aria-label="Retirar {{ coche.modelo }}">{{ icono('papelera') }} Retirar</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>El catálogo está vacío.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

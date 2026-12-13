@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Documentación de la API · {% endblock %}
+{% block content %}
+<section class="shell page doc">
+  <h1 class="page-title">API del catálogo</h1>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Método y ruta</th><th>Respuesta</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/v1/vehiculos</code></td><td>200 · Lista de vehículos</td></tr>
+        <tr><td><code>GET /api/v1/vehiculos/&lt;id&gt;</code></td><td>200 · Ficha de un vehículo</td></tr>
+        <tr><td><code>POST /api/v1/vehiculos</code></td><td>201 · Vehículo creado y cabecera Location</td></tr>
+        <tr><td><code>DELETE /api/v1/vehiculos/&lt;id&gt;</code></td><td>200 · Vehículo eliminado</td></tr>
+        <tr><td><code>GET /api/v1/docs</code></td><td>200 · Esta página</td></tr>
+      </tbody>
+    </table>
+    <h2>Filtrar el catálogo</h2>
+    <pre><code>GET /api/v1/vehiculos?categoria=Super&amp;orden=precio_asc&amp;precio_max=3000000</code></pre>
+    <a class="text-link" href="{{ url_for('api.listado', categoria='Super', orden='precio_asc', precio_max=3000000) }}">Abrir ejemplo en JSON</a>
+    <h2>Crear un vehículo</h2>
+    <p>En las peticiones POST y DELETE, envía la clave como <code>Authorization: Bearer &lt;clave&gt;</code>. Usa <code>Content-Type: application/json</code> para el alta.</p>
+    <pre><code>{{ ejemplo | tojson(indent=2) }}</code></pre>
+    <p>La etiqueta es opcional. En el alta JSON, se asigna una ilustración automáticamente. Los errores se devuelven en JSON con los campos <code>codigo</code> y <code>error</code>.</p>
+    <h2>Fichas de GTA VI</h2>
+    <p>Los coches del catálogo inicial incluyen las puntuaciones sobre 10 y sus fuentes en <code>gta_vi</code>. Los campos históricos de rendimiento mantienen la escala de 100 para los valores disponibles. Los valores sin confirmar se devuelven como <code>null</code>. El campo <code>precio_demo</code> identifica los importes de la simulación.</p>
+  </div>
+</section>
+{% endblock %}

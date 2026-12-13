@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ coche.modelo }} · {% endblock %}
+{% block content %}
+<section class="shell page">
+  <a class="text-link link-icon back-link" href="{{ url_for('shop.index', _anchor='inventario') }}">{{ icono('volver') }} Volver al catálogo</a>
+  <div class="detail-grid">
+    <div>
+      <p class="eyebrow">{{ coche.categoria }}{% if coche.plazas %} · {{ coche.plazas }} {{ 'plaza' if coche.plazas == 1 else 'plazas' }}{% endif %}</p>
+      <h1 class="page-title">{{ coche.modelo }}</h1>
+      <div class="detail-image car-image">
+        {{ foto_vehiculo(coche.imagen, coche.modelo) }}
+      </div>
+      {% if ficha and (coche.imagen | imagen_catalogo) == coche.imagen %}
+        <p class="image-credit"><a class="text-link" href="{{ ficha.fuente_imagen }}">Fuente de la captura</a> · © Rockstar Games</p>
+      {% endif %}
+    </div>
+    <div class="panel detail-panel">
+      <p class="detail-price">{{ coche.precio | currency }}</p>
+      {% if ficha %}<p class="price-label">Precio de la demo</p>{% endif %}
+      <p class="detail-description">{{ coche.descripcion }}</p>
+      <h2>Ficha técnica</h2>
+      {% if ficha %}
+        <div class="spec-note">
+          {% if ficha.traccion %}<span>Tracción {{ ficha.traccion | lower }} · </span>{% endif %}
+          Puntuaciones del juego sobre 10. <a class="text-link" href="{{ fuente_datos }}">Datos de GTA Town</a>
+        </div>
+      {% endif %}
+      <div class="stats">
+        {% for campo, valor in estadisticas.items() %}
+          {% set mostrado = ('%.1f' | format(valor)).replace('.', ',') if ficha else valor %}
+          <label for="stat-{{ campo }}"><span>{{ etiquetas[campo] }}</span><span>{{ mostrado }}/{{ escala }}</span></label>
+          <progress id="stat-{{ campo }}" value="{{ valor }}" max="{{ escala }}">{{ mostrado }}/{{ escala }}</progress>
+        {% endfor %}
+      </div>
+      <form class="purchase" method="post" action="{{ url_for('shop.compra', id=coche.id) }}">
+        {{ token() }}
+        <fieldset class="paint-options">
+          <legend>Color de pintura</legend>
+          {% for clave, (nombre, tono) in colores.items() %}
+            <label class="paint-option">
+              <input type="radio" name="color" value="{{ clave }}" style="--paint: {{ tono }}" {% if loop.first %}checked{% endif %}>
+              <span>{{ nombre }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        <button class="button button-primary" type="submit">{{ icono('carrito') }} Comprar vehículo</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

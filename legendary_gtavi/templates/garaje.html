@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Mi garaje · {% endblock %}
+{% block content %}
+<section class="shell page">
+  <div class="page-heading">
+    <div><h1 class="page-title">Mi garaje</h1><p>Al vender un vehículo recuperas el 75 % de su precio de compra.</p></div>
+    <form method="post" action="{{ url_for('garage.recarga') }}">
+      {{ token() }}
+      <button class="button button-outline" type="submit">{{ icono('recargar') }} Restablecer saldo de demo</button>
+    </form>
+  </div>
+  {% if garaje %}
+    <div class="car-grid">
+      {% for compra in garaje %}
+        <article class="car-card">
+          <div class="car-strip">
+            <span class="garage-paint"><span class="paint-dot" style="--paint: {{ compra.color[1] }}"></span>{{ compra.color[0] }}</span>
+          </div>
+          <div class="car-image">
+            {{ foto_vehiculo(compra.imagen, compra.modelo, diferida=true) }}
+          </div>
+          <div class="car-info">
+            <h2>{{ compra.modelo }}</h2>
+            <form method="post" action="{{ url_for('garage.venta', compra_id=compra.id) }}">
+              {{ token() }}
+              <button class="button button-outline car-price" type="submit">Vender por {{ compra.reventa | currency }} {{ icono('etiqueta') }}</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <h2>Tu garaje está vacío</h2>
+      <a class="button button-primary" href="{{ url_for('shop.index', _anchor='inventario') }}">Explorar catálogo {{ icono('abrir') }}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
