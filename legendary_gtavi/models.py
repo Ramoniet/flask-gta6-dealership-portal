@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from flask import current_app
@@ -108,7 +109,7 @@ CATALOGO_ANTERIOR = (
 
 
 def seed_database():
-    carpeta = Path(current_app.static_folder) / "img"
+    carpeta = Path(current_app.config["UPLOAD_FOLDER"]) if os.getenv("VERCEL") else Path(current_app.static_folder) / "img"
     current_app.config["IMAGEN_GENERICA"] = generar_imagen(carpeta, "catalogo-generico", 4)
     with db.engine.begin() as conexion:
         # Serializa la inicialización si se ejecutan dos procesos a la vez.
