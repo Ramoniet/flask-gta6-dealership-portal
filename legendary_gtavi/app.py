@@ -1,3 +1,4 @@
+import os
 import sys
 from hmac import compare_digest
 from pathlib import Path
@@ -18,12 +19,17 @@ from legendary_gtavi.utils import currency
 
 
 def create_app(test_config=None):
-    instancia = Path(__file__).resolve().parents[1] / "instance"
+    if os.getenv("VERCEL"):
+        instancia = Path("/tmp/instance")
+    else:
+        instancia = Path(__file__).resolve().parents[1] / "instance"
+
     app = Flask(__name__, instance_path=str(instancia))
     app.config.from_object(Config)
     if test_config:
         app.config.update(test_config)
-    instancia.mkdir(exist_ok=True)
+    instancia.mkdir(parents=True, exist_ok=True)
+
     if not app.config["SECRET_KEY"]:
         archivo_clave = instancia / "session.key"
         try:
@@ -114,5 +120,7 @@ def create_app(test_config=None):
     return app
 
 
+app = create_app()
+
 if __name__ == "__main__":
-    create_app().run(debug=True)
+    app.run(debug=True)
