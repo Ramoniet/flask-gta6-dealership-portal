@@ -1,7 +1,16 @@
-# Legendary Motorsport
+# Legendary Motorsport — GTA VI Dealership Portal
 
-Reinterpretación de la web Legendary Motorsport de GTA V realizada con Flask con el motivo del lanzamiento de GTA VI. Incluye ocho coches de GTA VI con capturas del juego, una cartera de demostración, un garaje por visitante, un panel de inventario y una API REST.
+Aplicación web *full-stack* y **API REST** desarrollada en **Python (Flask)** que reimagina el icónico concesionario *Legendary Motorsport* ambientado en el universo de **Grand Theft Auto VI** (Vice City, Leonida).
 
+Concebido originalmente como proyecto técnico para una ponencia universitaria sobre arquitectura web en Flask, el sistema combina una interfaz *Dark Luxury* con lógica transaccional completa: catálogo filtrable en tiempo real, cartera virtual persistente por sesión, garaje personalizable con reventa dinámica, panel de administración protegido y documentación interactiva de endpoints.
+
+### Características principales
+
+* **Catálogo interactivo de GTA VI:** Ficha técnica de 8 vehículos con estadísticas oficiales sobre escala 10, filtrado multicriterio (categoría, presupuesto máximo, ordenación) y selección de pintura previa a la compra.
+* **Sistema económico y garaje por visitante:** Gestión de saldo inicial ($5,000,000) y flota adquirida mediante sesiones firmadas y persistencia relacional con transacciones atómicas (compra y reventa al 75 %).
+* **Panel de administración protegido:** Alta y retirada de vehículos en el inventario con validación de dominio, subida segura de imágenes y protección contra CSRF.
+* **API RESTful (`/api/v1`):** Endpoints JSON para consulta, filtrado y gestión CRUD de vehículos con autenticación *Bearer Token*, códigos de estado HTTP semánticos, manejo centralizado de errores y colección de pruebas en **Postman**.
+* **Arquitectura modular y despliegue Cloud:** Estructurado bajo el patrón *Application Factory* con *Blueprints* independientes (`shop`, `garage`, `admin`, `api`), ORM con **SQLAlchemy** y adaptado para despliegue *serverless* en **Vercel**.
 ## Arranque
 
 Usa Python 3.11 o posterior. Desde la raíz del repositorio, crea un entorno e instala las dependencias.
