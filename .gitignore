@@ -1,0 +1,17 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno y secretos (por si añades claves más adelante)
+.env
+
+# Configuración local de VS Code y sistema operativo
+.vscode/
+.DS_Store
+Thumbs.db
