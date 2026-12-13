@@ -16,7 +16,7 @@ En macOS o Linux, ejecuta `python3 -m venv .venv`, `.venv/bin/python -m pip inst
 
 Abre [el catálogo local](http://127.0.0.1:5000/). El servidor arranca en modo de depuración y SQLite se prepara en `instance/concesionario.sqlite3`. La actualización inicial archiva las fichas ficticias incluidas con la versión anterior y añade los ocho coches de GTA VI. Las altas de administración y el historial de garaje se conservan.
 
-Las fichas enlazan con su registro en [GTA Town](https://gtatown.com/creators/data/vehicles). Las cinco puntuaciones se muestran en la escala del juego, sobre 10. Los importes de compra pertenecen a la simulación. Las fotos del Banshee, el Toros, el Windsor Drop y el Ganado se sirven desde `legendary_gtavi/static/img/subidas/`. Las fichas con capturas externas enlazan a su fuente y requieren conexión para cargar la imagen. Se consultó la [galería de Rockstar](https://www.rockstargames.com/VI/media/screenshots) y las [ventajas de GTA+](https://www.rockstargames.com/VI/gta-plus) para identificar las variantes de edición.
+Las fichas enlazan con su registro en [GTA Town](https://gtatown.com/creators/data/vehicles). Las cinco puntuaciones se muestran en la escala del juego, sobre 10. Los importes de compra pertenecen a la simulación. Las ocho fotos del catálogo se sirven desde `legendary_gtavi/static/img/subidas/` y pueden verse sin internet. Las fichas con capturas descargadas conservan el enlace a su fuente, como la [galería de Rockstar](https://www.rockstargames.com/VI/media/screenshots) o las [ventajas de GTA+](https://www.rockstargames.com/VI/gta-plus).
 
 ## Recorrido de la demo
 

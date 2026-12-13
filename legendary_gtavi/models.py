@@ -5,7 +5,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import delete, inspect, select, update
 from sqlalchemy.dialects.sqlite import insert
 
-from .catalogo_gta import FICHAS_GTA, WEB_GTA_TOWN, imagen_catalogo
+from .catalogo_gta import CAPTURAS_DESCARGADAS, FICHAS_GTA, WEB_GTA_TOWN, imagen_catalogo
 from .utils import COLORES, generar_imagen
 
 
@@ -44,6 +44,12 @@ class Vehiculo(db.Model):
     def ficha_gta(self):
         return FICHAS_GTA.get(self.ficha_gta_id)
 
+    @property
+    def fuente_captura(self):
+        if self.ficha_gta_id in CAPTURAS_DESCARGADAS:
+            return self.ficha_gta.fuente_imagen
+        return None
+
     def como_dict(self):
         datos = {
             campo.name: getattr(self, campo.name)
@@ -61,7 +67,7 @@ class Vehiculo(db.Model):
                 "estadisticas": ficha.puntuaciones,
                 "traccion": ficha.traccion,
                 "fuente_datos": WEB_GTA_TOWN + self.ficha_gta_id,
-                "fuente_imagen": ficha.fuente_imagen if datos["imagen"] == self.imagen else None,
+                "fuente_imagen": self.fuente_captura,
             }
         return datos
 

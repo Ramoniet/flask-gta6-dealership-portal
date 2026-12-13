@@ -24,7 +24,7 @@ La entrada directa arranca Flask en modo de depuración en `http://127.0.0.1:500
 | `legendary_gtavi/app.py` | `create_app(test_config=None)` configura Flask, registra los cuatro Blueprints, prepara los archivos de instancia, registra filtros de Jinja y define hooks, errores y el servicio de imágenes subidas. |
 | `legendary_gtavi/config.py` | Configuración de SQLite, sesión, administración, archivos y saldo inicial. |
 | `legendary_gtavi/models.py` | Modelos `Vehiculo`, `Cartera` y `Compra`, inicialización de SQLite, filtros, validación y operaciones del garaje. |
-| `legendary_gtavi/catalogo_gta.py` | Fichas iniciales, puntuaciones, fuentes, coche de portada y correspondencias con las cuatro fotos locales. |
+| `legendary_gtavi/catalogo_gta.py` | Fichas iniciales, puntuaciones, fuentes, coche de portada y correspondencias con las ocho fotos locales. |
 | `legendary_gtavi/utils.py` | Decorador `admin_required`, comparación de clave, paleta de pintura, formato de moneda y generación del SVG de reserva. |
 | `legendary_gtavi/blueprints/` | `shop.py` sirve el catálogo y la compra, `garage.py` gestiona el garaje, `admin.py` administra el inventario y `api.py` expone el contrato JSON. |
 | `legendary_gtavi/templates/` | `base.html` define la navegación, el saldo, los mensajes, el pie y las macros. Las vistas son `index.html`, `detalle.html`, `garaje.html`, `admin.html`, `api_docs.html` y `error.html`. |
@@ -88,8 +88,12 @@ Las fichas iniciales muestran las cinco puntuaciones del juego sobre 10. En la A
 | Pegassi Toros | `Pegassi_Toros_.png` |
 | Buckingham Windsor Drop | `buckingham-windsor-drop-cinematic.png` |
 | Vapid Ganado ’70 | `Vapid-Ganado-Retro-Build.png` |
+| Grotti Cheetah ’95 | `grotti-cheetah-95.jpg` |
+| Annis Venturas BLVD Elegy ’90 | `venturas-blvd-elegy.jpg` |
+| Vapid Dominator Buggy ’67 | `vapid-dominator-buggy-67.jpg` |
+| Vapid Stanier ’55 | `vapid-stanier-55.jpg` |
 
-`imagen_catalogo()` resuelve las URL originales a estas fotos al renderizar o serializar. Esto también actualiza la imagen visible de las compras antiguas que guardaron la referencia original. Las capturas remotas restantes se cargan en el navegador y muestran un texto de reserva si fallan. `utils.py` genera `catalogo-generico.svg` como ilustración para las altas sin foto.
+`imagen_catalogo()` resuelve las URL originales a estas fotos al renderizar o serializar. Esto también actualiza la imagen visible de las compras antiguas que guardaron la referencia original. La portada y las ocho fichas sirven las fotos sin internet. Las fichas con capturas descargadas conservan su enlace de atribución. `utils.py` genera `catalogo-generico.svg` como ilustración para las altas sin foto.
 
 El alta administrativa acepta JPG y PNG. El backend normaliza el nombre con `secure_filename`, comprueba la extensión y la firma del archivo y añade un UUID para evitar colisiones. Si falla el alta, revierte la transacción y quita el archivo recién escrito. Las fotos precargadas se incluyen mediante excepciones en `.gitignore`. Las subidas de ejecución y `instance/` se excluyen del repositorio.
 

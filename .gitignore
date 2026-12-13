@@ -3,6 +3,10 @@ __pycache__/
 instance/
 legendary_gtavi/static/img/catalogo-*.svg
 legendary_gtavi/static/img/subidas/*
+!legendary_gtavi/static/img/subidas/grotti-cheetah-95.jpg
+!legendary_gtavi/static/img/subidas/venturas-blvd-elegy.jpg
+!legendary_gtavi/static/img/subidas/vapid-dominator-buggy-67.jpg
+!legendary_gtavi/static/img/subidas/vapid-stanier-55.jpg
 !legendary_gtavi/static/img/subidas/buckingham-windsor-drop-cinematic.png
 !legendary_gtavi/static/img/subidas/gta-6-bravado-banshee-location-where-find.png
 !legendary_gtavi/static/img/subidas/Pegassi_Toros_.png

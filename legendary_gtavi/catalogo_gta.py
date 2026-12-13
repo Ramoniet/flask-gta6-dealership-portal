@@ -96,7 +96,15 @@ FICHAS_GTA = {
     ),
 }
 
+CAPTURAS_DESCARGADAS = {
+    DESTACADO: "grotti-cheetah-95.jpg",
+    "venturas-blvd-elegy": "venturas-blvd-elegy.jpg",
+    "vapid-dominator-buggy-67": "vapid-dominator-buggy-67.jpg",
+    "vapid-stanier-55": "vapid-stanier-55.jpg",
+}
+
 FOTOS_LOCALES = {
+    **CAPTURAS_DESCARGADAS,
     "bravado-banshee": "gta-6-bravado-banshee-location-where-find.png",
     "pegassi-toros": "Pegassi_Toros_.png",
     "buckingham-windsor-drop": "buckingham-windsor-drop-cinematic.png",

@@ -10,8 +10,8 @@
       <div class="detail-image car-image">
         {{ foto_vehiculo(coche.imagen, coche.modelo) }}
       </div>
-      {% if ficha and (coche.imagen | imagen_catalogo) == coche.imagen %}
-        <p class="image-credit"><a class="text-link" href="{{ ficha.fuente_imagen }}">Fuente de la captura</a> · © Rockstar Games</p>
+      {% if coche.fuente_captura %}
+        <p class="image-credit"><a class="text-link" href="{{ coche.fuente_captura }}">Fuente de la captura</a> · © Rockstar Games</p>
       {% endif %}
     </div>
     <div class="panel detail-panel">
