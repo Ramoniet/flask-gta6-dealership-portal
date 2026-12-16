@@ -11,19 +11,38 @@ Concebido originalmente como proyecto técnico para una ponencia universitaria s
 * **Panel de administración protegido:** Alta y retirada de vehículos en el inventario con validación de dominio, subida segura de imágenes y protección contra CSRF.
 * **API RESTful (`/api/v1`):** Endpoints JSON para consulta, filtrado y gestión CRUD de vehículos con autenticación *Bearer Token*, códigos de estado HTTP semánticos, manejo centralizado de errores y colección de pruebas en **Postman**.
 * **Arquitectura modular y despliegue Cloud:** Estructurado bajo el patrón *Application Factory* con *Blueprints* independientes (`shop`, `garage`, `admin`, `api`), ORM con **SQLAlchemy** y adaptado para despliegue *serverless* en **Vercel**.
-## Arranque
+## Cómo ejecutar la aplicación en local
 
-Usa Python 3.11 o posterior. Desde la raíz del repositorio, crea un entorno e instala las dependencias.
+Necesitas Python 3.11 o posterior. Abre PowerShell en la raíz del repositorio, donde está `requirements.txt`.
+
+### Windows (PowerShell)
+
+La primera vez, crea el entorno virtual e instala las dependencias. El comando usa Python 3.13. Si tienes otra versión compatible, cambia `-3.13` por la que tengas instalada. Puedes consultar las versiones con `py -0p`.
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Para iniciar la aplicación, ejecuta este comando. En los siguientes arranques basta con repetir este paso.
+
+```powershell
 .\.venv\Scripts\python.exe legendary_gtavi\app.py
 ```
 
-En macOS o Linux, ejecuta `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` y `.venv/bin/python legendary_gtavi/app.py`. Si el entorno ya está activo, puedes ejecutar `python -m legendary_gtavi.app` desde la raíz o `python app.py` desde `legendary_gtavi/`.
+### macOS y Linux
 
-Abre [el catálogo local](http://127.0.0.1:5000/). El servidor arranca en modo de depuración y SQLite se prepara en `instance/concesionario.sqlite3`. La actualización inicial archiva las fichas ficticias incluidas con la versión anterior y añade los ocho coches de GTA VI. Las altas de administración y el historial de garaje se conservan.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python legendary_gtavi/app.py
+```
+
+Si el entorno ya está activo, también puedes ejecutar `python -m legendary_gtavi.app` desde la raíz o `python app.py` desde `legendary_gtavi/`.
+
+Abre el catálogo local en el navegador. Deja la terminal abierta mientras uses la aplicación y pulsa **Ctrl+C** para detenerla. [Abrir el catálogo local](http://127.0.0.1:5000/)
+
+El servidor arranca en modo de depuración y SQLite se prepara en `instance/concesionario.sqlite3`. La actualización inicial archiva las fichas ficticias incluidas con la versión anterior y añade los ocho coches de GTA VI. Las altas de administración y el historial de garaje se conservan.
 
 Las fichas enlazan con su registro en [GTA Town](https://gtatown.com/creators/data/vehicles). Las cinco puntuaciones se muestran en la escala del juego, sobre 10. Los importes de compra pertenecen a la simulación. Las ocho fotos del catálogo se sirven desde `legendary_gtavi/static/img/subidas/` y pueden verse sin internet. Las fichas con capturas descargadas conservan el enlace a su fuente, como la [galería de Rockstar](https://www.rockstargames.com/VI/media/screenshots) o las [ventajas de GTA+](https://www.rockstargames.com/VI/gta-plus).
 
